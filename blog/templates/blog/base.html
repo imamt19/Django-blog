@@ -1,26 +1,40 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Django blog</title>
+    <meta charset="UTF-8">
+    <title>Django Blog</title>
+
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+
+    <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet" type="text/css">
 </head>
 <body>
+
+    <!-- Header -->
     <header class="page-header">
         <div class="container">
             {% if user.is_authenticated %}
                 <a href="{% url 'post_new' %}" class="top-menu">+ New</a>
-                <p class="top-menu">Hello {{ user.username }} <small>(<a href="{% url 'logout' %}">Log out</a>)</small></p>
+                <p class="top-menu">
+                    Hello {{ user.username }}
+                    <small>(<a href="{% url 'logout' %}">Log out</a>)</small>
+                </p>
             {% else %}
                 <a href="{% url 'login' %}" class="top-menu">Login</a>
             {% endif %}
+
             <h1><a href="/">Django Blog</a></h1>
         </div>
     </header>
 
-    <main class="container">
+    <!-- Main Content -->
+    <main class="container mt-4">
         <div class="row">
             <div class="col">
                 {% block content %}
@@ -28,10 +42,18 @@
             </div>
         </div>
     </main>
+
+    <!-- Footer -->
     <footer class="bg-dark text-white text-center p-4 mt-5">
         <div class="container">
-            <p>&copy; 2024 - Pendidikan Teknik Informatika, UMS</p>
+            <p class="mb-1">
+                &copy; 2025 <strong>Django Blog PTI</strong>
+            </p>
+            <small class="text-secondary">
+                Pendidikan Teknik Informatika • Universitas Muhammadiyah Surakarta
+            </small>
         </div>
     </footer>
+
 </body>
 </html>
